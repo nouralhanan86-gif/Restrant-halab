@@ -1,1 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مطاعم حلب</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial;
+background:#fff8f3;
+color:#333;
+}
+header{
+background:#c90024;
+color:white;
+padding:25px 15px;
+text-align:center;
+border-radius:0 0 25px 25px;
+}
+header h1{margin:0;font-size:28px}
+header p{margin-bottom:0}
+.search{
+margin:20px;
+padding:14px;
+border:1px solid #ddd;
+border-radius:12px;
+width:calc(100% - 40px);
+}
+h2{margin:20px}
+.categories{
+display:flex;
+gap:10px;
+overflow:auto;
+padding:10px 15px;
+}
+.category{
+background:#ffcf32;
+padding:13px;
+border-radius:12px;
+white-space:nowrap;
+}
+.card{
+background:white;
+margin:15px;
+padding:20px;
+border-radius:15px;
+box-shadow:0 2px 8px #ddd;
+}
+.card button{
+background:#ffca28;
+border:0;
+padding:12px 20px;
+border-radius:10px;
+font-weight:bold;
+}
+nav{
+position:fixed;
+bottom:0;
+background:white;
+width:100%;
+display:flex;
+justify-content:space-around;
+padding:15px 3px;
+box-shadow:0 -2px 10px #ddd;
+}
+nav span{font-size:12px}
+main{padding-bottom:85px}
+</style>
+</head>
+<body>
 
+<header>
+<h1>🍔 مطاعم حلب</h1>
+<p>كل وجباتك المفضلة بمكان واحد</p>
+</header>
+
+<input class="search" placeholder="🔍 ابحث عن مطعم أو وجبة">
+
+<main>
+<h2>الأقسام</h2>
+
+<div class="categories">
+<div class="category">🍔 وجبات سريعة</div>
+<div class="category">🍕 بيتزا</div>
+<div class="category">🥩 مشاوي</div>
+<div class="category">🥪 سندويشات</div>
+</div>
+
+<h2>المطاعم</h2>
+
+<div class="card">
+<h3>🍔 مطعم تجريبي</h3>
+<p>اكتشف الوجبات والأسعار</p>
+<button>عرض المطعم</button>
+</div>
+
+<div class="card">
+<h3>🍕 مطعم البيتزا</h3>
+<p>بيتزا ووجبات متنوعة</p>
+<button>عرض المطعم</button>
+</div>
+
+</main>
+
+<nav>
+<span>🏠 الرئيسية</span>
+<span>🍽️ المطاعم</span>
+<span>🛒 السلة</span>
+<span>📦 مشترياتي</span>
+<span>👤 حسابي</span>
+</nav>
+
+</body>
+</html>
