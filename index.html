@@ -3,114 +3,623 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>مطاعم حلب</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial;
-background:#fff8f3;
-color:#333;
+* {
+    box-sizing: border-box;
 }
-header{
-background:#c90024;
-color:white;
-padding:25px 15px;
-text-align:center;
-border-radius:0 0 25px 25px;
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff8f3;
+    color: #333;
 }
-header h1{margin:0;font-size:28px}
-header p{margin-bottom:0}
-.search{
-margin:20px;
-padding:14px;
-border:1px solid #ddd;
-border-radius:12px;
-width:calc(100% - 40px);
+
+header {
+    background: #a52a2a;
+    color: white;
+    padding: 22px;
+    text-align: center;
 }
-h2{margin:20px}
-.categories{
-display:flex;
-gap:10px;
-overflow:auto;
-padding:10px 15px;
+
+header h1 {
+    margin: 0;
+    font-size: 27px;
 }
-.category{
-background:#ffcf32;
-padding:13px;
-border-radius:12px;
-white-space:nowrap;
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    background: white;
+    flex-wrap: wrap;
 }
-.card{
-background:white;
-margin:15px;
-padding:20px;
-border-radius:15px;
-box-shadow:0 2px 8px #ddd;
+
+button {
+    background: #a52a2a;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
 }
-.card button{
-background:#ffca28;
-border:0;
-padding:12px 20px;
-border-radius:10px;
-font-weight:bold;
+
+button:hover {
+    background: #7d1717;
 }
-nav{
-position:fixed;
-bottom:0;
-background:white;
-width:100%;
-display:flex;
-justify-content:space-around;
-padding:15px 3px;
-box-shadow:0 -2px 10px #ddd;
+
+.container {
+    padding: 15px;
+    max-width: 1000px;
+    margin: auto;
 }
-nav span{font-size:12px}
-main{padding-bottom:85px}
+
+h2 {
+    color: #a52a2a;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 2px 8px #ddd;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+}
+
+.price {
+    color: #a52a2a;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: Arial;
+}
+
+label {
+    font-weight: bold;
+}
+
+.section {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+.cart-item {
+    background: white;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+}
+
+footer {
+    background: #a52a2a;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>🍔 مطاعم حلب</h1>
-<p>كل وجباتك المفضلة بمكان واحد</p>
+    <h1>🍽️ مطاعم حلب</h1>
+    <p>أشهى المأكولات الحلبية في مكان واحد</p>
 </header>
 
-<input class="search" placeholder="🔍 ابحث عن مطعم أو وجبة">
-
-<main>
-<h2>الأقسام</h2>
-
-<div class="categories">
-<div class="category">🍔 وجبات سريعة</div>
-<div class="category">🍕 بيتزا</div>
-<div class="category">🥩 مشاوي</div>
-<div class="category">🥪 سندويشات</div>
-</div>
-
-<h2>المطاعم</h2>
-
-<div class="card">
-<h3>🍔 مطعم تجريبي</h3>
-<p>اكتشف الوجبات والأسعار</p>
-<button>عرض المطعم</button>
-</div>
-
-<div class="card">
-<h3>🍕 مطعم البيتزا</h3>
-<p>بيتزا ووجبات متنوعة</p>
-<button>عرض المطعم</button>
-</div>
-
-</main>
-
 <nav>
-<span>🏠 الرئيسية</span>
-<span>🍽️ المطاعم</span>
-<span>🛒 السلة</span>
-<span>📦 مشترياتي</span>
-<span>👤 حسابي</span>
+    <button onclick="showPage('home')">الرئيسية</button>
+    <button onclick="showPage('cart')">🛒 سلة المشتريات</button>
+    <button onclick="showPage('seller')">صفحة البائع</button>
 </nav>
+
+<div class="container">
+
+<!-- الصفحة الرئيسية -->
+
+<div id="home" class="section active">
+
+<h2>🍔 قائمة المأكولات</h2>
+
+<div id="productList" class="products"></div>
+
+</div>
+
+<!-- سلة المشتريات -->
+
+<div id="cart" class="section">
+
+<h2>🛒 سلة المشتريات</h2>
+
+<div id="cartList"></div>
+
+<h3 id="total">المجموع: 0 ليرة</h3>
+
+<h3>معلومات الطلب</h3>
+
+<input id="customerName" placeholder="اسم الزبون">
+
+<input id="customerPhone" placeholder="رقم الهاتف">
+
+<textarea id="customerAddress" placeholder="العنوان بالتفصيل"></textarea>
+
+<button onclick="sendOrder()">تأكيد الطلب</button>
+
+</div>
+
+<!-- صفحة البائع -->
+
+<div id="seller" class="section">
+
+<h2>👨‍🍳 لوحة البائع</h2>
+
+<p>من هنا تستطيع إضافة الوجبات وتعديلها وحذفها.</p>
+
+<h3>إضافة وجبة جديدة</h3>
+
+<label>اسم الوجبة</label>
+<input id="foodName" placeholder="مثلاً: شاورما دجاج">
+
+<label>السعر بالليرة السورية</label>
+<input id="foodPrice" type="number" placeholder="السعر">
+
+<label>رابط صورة الوجبة</label>
+<input id="foodImage" placeholder="ضع رابط الصورة هنا">
+
+<label>وصف الوجبة</label>
+<textarea id="foodDescription" placeholder="اكتب وصف الوجبة"></textarea>
+
+<button onclick="addProduct()">إضافة الوجبة</button>
+
+<hr>
+
+<h2>📋 الوجبات الموجودة</h2>
+
+<div id="sellerProducts"></div>
+
+<hr>
+
+<h2>📦 طلبات الزبائن</h2>
+
+<div id="ordersList"></div>
+
+</div>
+
+</div>
+
+<footer>
+    مطاعم حلب ❤️ | أهلاً وسهلاً بكم
+</footer>
+
+<script>
+
+// الوجبات الأساسية
+
+let products = JSON.parse(localStorage.getItem("halabProducts")) || [
+
+{
+id: 1,
+name: "شاورما دجاج",
+price: 25000,
+image: "",
+description: "شاورما دجاج طازجة ولذيذة"
+},
+
+{
+id: 2,
+name: "كبة حلبية",
+price: 30000,
+image: "",
+description: "كبة حلبية شهية"
+},
+
+{
+id: 3,
+name: "مشاوي مشكلة",
+price: 65000,
+image: "",
+description: "تشكيلة من المشاوي"
+},
+
+{
+id: 4,
+name: "بيتزا",
+price: 35000,
+image: "",
+description: "بيتزا بالجبنة والخضار"
+},
+
+{
+id: 5,
+name: "برغر",
+price: 30000,
+image: "",
+description: "برغر لذيذ"
+},
+
+{
+id: 6,
+name: "فتة حمص",
+price: 20000,
+image: "",
+description: "فتة حمص على الطريقة الحلبية"
+}
+
+];
+
+let cart = [];
+
+let orders = JSON.parse(localStorage.getItem("halabOrders")) || [];
+
+function saveProducts() {
+    localStorage.setItem("halabProducts", JSON.stringify(products));
+}
+
+function showPage(page) {
+
+    document.querySelectorAll(".section").forEach(s => {
+        s.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    if(page === "seller") {
+        renderSeller();
+    }
+
+    if(page === "cart") {
+        renderCart();
+    }
+}
+
+// عرض المأكولات
+
+function renderProducts() {
+
+    let html = "";
+
+    products.forEach(p => {
+
+        html += `
+        <div class="card">
+
+            <img src="${p.image || 'https://placehold.co/400x250?text=Food'}" alt="صورة الوجبة">
+
+            <h3>${escapeHTML(p.name)}</h3>
+
+            <p>${escapeHTML(p.description)}</p>
+
+            <p class="price">${p.price.toLocaleString("en-US")} ل.س</p>
+
+            <button onclick="addToCart(${p.id})">
+                أضف إلى السلة
+            </button>
+
+        </div>
+        `;
+
+    });
+
+    document.getElementById("productList").innerHTML =
+        html || "<p>لا توجد وجبات حالياً.</p>";
+}
+
+// حماية النصوص من إدخال أكواد HTML
+
+function escapeHTML(text) {
+    return String(text).replace(/[&<>"']/g, function(c) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[c];
+    });
+}
+
+// إضافة للسلة
+
+function addToCart(id) {
+
+    let product = products.find(p => p.id === id);
+
+    if(product) {
+        cart.push(product);
+        alert("تمت إضافة الوجبة إلى السلة");
+    }
+
+}
+
+// عرض السلة
+
+function renderCart() {
+
+    let html = "";
+    let total = 0;
+
+    cart.forEach((p, index) => {
+
+        total += p.price;
+
+        html += `
+        <div class="cart-item">
+
+            <strong>${escapeHTML(p.name)}</strong>
+
+            <p>${p.price.toLocaleString("en-US")} ل.س</p>
+
+            <button onclick="removeCart(${index})">
+                حذف
+            </button>
+
+        </div>
+        `;
+
+    });
+
+    document.getElementById("cartList").innerHTML =
+        html || "السلة فارغة";
+
+    document.getElementById("total").innerText =
+        "المجموع: " + total.toLocaleString("en-US") + " ليرة سورية";
+
+}
+
+// حذف من السلة
+
+function removeCart(index) {
+
+    cart.splice(index, 1);
+
+    renderCart();
+
+}
+
+// تأكيد الطلب
+
+function sendOrder() {
+
+    let name = document.getElementById("customerName").value.trim();
+
+    let phone = document.getElementById("customerPhone").value.trim();
+
+    let address = document.getElementById("customerAddress").value.trim();
+
+    if(cart.length === 0) {
+        alert("السلة فارغة");
+        return;
+    }
+
+    if(!name || !phone || !address) {
+        alert("يرجى تعبئة جميع المعلومات");
+        return;
+    }
+
+    let total = cart.reduce((sum, p) => sum + p.price, 0);
+
+    let order = {
+        id: Date.now(),
+        name: name,
+        phone: phone,
+        address: address,
+        items: [...cart],
+        total: total
+    };
+
+    orders.push(order);
+
+    localStorage.setItem("halabOrders", JSON.stringify(orders));
+
+    alert("تم تسجيل طلبك بنجاح");
+
+    cart = [];
+
+    document.getElementById("customerName").value = "";
+    document.getElementById("customerPhone").value = "";
+    document.getElementById("customerAddress").value = "";
+
+    renderCart();
+
+}
+
+// إضافة وجبة من البائع
+
+function addProduct() {
+
+    let name = document.getElementById("foodName").value.trim();
+
+    let price = Number(document.getElementById("foodPrice").value);
+
+    let image = document.getElementById("foodImage").value.trim();
+
+    let description = document.getElementById("foodDescription").value.trim();
+
+    if(!name || !Number.isFinite(price) || price <= 0) {
+        alert("يرجى إدخال اسم الوجبة وسعر صحيح");
+        return;
+    }
+
+    products.push({
+        id: Date.now(),
+        name: name,
+        price: price,
+        image: image,
+        description: description
+    });
+
+    saveProducts();
+
+    document.getElementById("foodName").value = "";
+    document.getElementById("foodPrice").value = "";
+    document.getElementById("foodImage").value = "";
+    document.getElementById("foodDescription").value = "";
+
+    renderSeller();
+    renderProducts();
+
+    alert("تمت إضافة الوجبة بنجاح");
+
+}
+
+// عرض قائمة البائع
+
+function renderSeller() {
+
+    let html = "";
+
+    products.forEach(p => {
+
+        html += `
+        <div class="cart-item">
+
+            <h3>${escapeHTML(p.name)}</h3>
+
+            <p>${p.price.toLocaleString("en-US")} ل.س</p>
+
+            <button onclick="editProduct(${p.id})">
+                تعديل
+            </button>
+
+            <button onclick="deleteProduct(${p.id})">
+                حذف
+            </button>
+
+        </div>
+        `;
+
+    });
+
+    document.getElementById("sellerProducts").innerHTML =
+        html || "لا توجد وجبات";
+
+    renderOrders();
+
+}
+
+// تعديل الوجبة
+
+function editProduct(id) {
+
+    let p = products.find(item => item.id === id);
+
+    if(!p) return;
+
+    let name = prompt("اسم الوجبة:", p.name);
+
+    if(name === null) return;
+
+    let price = prompt("السعر:", p.price);
+
+    if(price === null) return;
+
+    let newPrice = Number(price);
+
+    if(!name.trim() || !Number.isFinite(newPrice) || newPrice <= 0) {
+        alert("الاسم أو السعر غير صحيح");
+        return;
+    }
+
+    p.name = name.trim();
+    p.price = newPrice;
+
+    saveProducts();
+
+    renderSeller();
+    renderProducts();
+
+}
+
+// حذف الوجبة
+
+function deleteProduct(id) {
+
+    if(!confirm("هل تريد حذف هذه الوجبة؟")) return;
+
+    products = products.filter(p => p.id !== id);
+
+    saveProducts();
+
+    renderSeller();
+    renderProducts();
+
+}
+
+// عرض طلبات الزبائن
+
+function renderOrders() {
+
+    let html = "";
+
+    orders.forEach(o => {
+
+        html += `
+        <div class="cart-item">
+
+            <h3>طلب رقم ${o.id}</h3>
+
+            <p>الزبون: ${escapeHTML(o.name)}</p>
+
+            <p>الهاتف: ${escapeHTML(o.phone)}</p>
+
+            <p>العنوان: ${escapeHTML(o.address)}</p>
+
+            <p>الوجبات:</p>
+
+            ${o.items.map(p => `
+                <p>${escapeHTML(p.name)} - ${p.price.toLocaleString("en-US")} ل.س</p>
+            `).join("")}
+
+            <strong>المجموع: ${o.total.toLocaleString("en-US")} ل.س</strong>
+
+        </div>
+        `;
+
+    });
+
+    document.getElementById("ordersList").innerHTML =
+        html || "لا توجد طلبات حالياً";
+
+}
+
+// تشغيل التطبيق
+
+renderProducts();
+
+</script>
 
 </body>
 </html>
